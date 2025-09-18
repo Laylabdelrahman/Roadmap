@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design Software Learning Path</title>
+    <link rel="icon" href="imgs/jury.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-light: #ecf0f1;
+            --primary-dark: #2980b9;
+            --accent: #e74c3c;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --background: #f9f9f9;
+            --card-bg: #ffffff;
+            --success: #2ecc71;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .progress-container {
+            background: var(--card-bg);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid var(--primary-light);
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 800px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .progress-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .software-path {
+            padding: 20px;
+        }
+        
+        .software-phase {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            border: 1px solid var(--primary-light);
+        }
+        
+        .phase-header {
+            background: var(--primary-light);
+            color: var(--text-dark);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s;
+        }
+        
+        .phase-header:hover {
+            background: #dfe6e9;
+        }
+        
+        .phase-header::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+        
+        .software-phase.active .phase-header::after {
+            transform: rotate(180deg);
+        }
+        
+        .phase-icon {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .phase-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .phase-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .phase-content {
+            padding: 0;
+            display: none;
+        }
+        
+        .software-phase.active .phase-content {
+            display: block;
+        }
+        
+        .software-task {
+            padding: 20px;
+            border-bottom: 1px solid var(--primary-light);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .software-task:last-child {
+            border-bottom: none;
+        }
+        
+        .task-checkbox {
+            margin-right: 15px;
+            margin-top: 4px;
+            transform: scale(1.5);
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .task-description {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        
+        .youtube-link {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .youtube-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            margin-right: 10px;
+            min-width: 200px;
+            font-size: 1rem;
+        }
+        
+        .save-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        
+        .save-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .saved-link {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            width: 100%;
+            padding: 8px;
+            background: var(--primary-light);
+            border-radius: 6px;
+        }
+        
+        .saved-link a {
+            color: var(--primary);
+            text-decoration: none;
+            margin-left: 5px;
+            font-weight: 600;
+        }
+        
+        .saved-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .self-test {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .test-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .test-title i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+        
+        .test-questions {
+            margin-left: 20px;
+        }
+        
+        .test-question {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .test-question input {
+            margin-right: 10px;
+            margin-top: 5px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+        
+        .test-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .test-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        footer {
+            background: var(--primary-light);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .footer-signature {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .phase-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .footer-quote {
+                font-size: 1.1rem;
+            }
+            
+            .youtube-link {
+                flex-direction: column;
+            }
+            
+            .youtube-input {
+                margin-right: 0;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+        }
+        
+        .celebrate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .celebrate.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .celebration-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .celebration-content h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .celebration-content p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+        
+        .close-celebration {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .close-celebration:hover {
+            background: var(--primary-dark);
+        }
+        
+        .click-instruction {
+            text-align: center;
+            padding: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-style: italic;
+            border-radius: 6px;
+            margin: 0 20px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Graphic Design Software Path</h1>
+            <p class="subtitle">Master design tools step-by-step with built-in self tests</p>
+        </header>
+        
+        <div class="progress-container">
+            <h2>Learning Progress</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="progress-text"><span id="progress-percent">0</span>% Complete</p>
+        </div>
+        
+        <p class="click-instruction">Click on the software titles to expand/collapse sections</p>
+        
+        <div class="software-path">
+            <div class="software-phase active">
+                <div class="phase-header">
+                    <div class="phase-icon">
+                        <img src="imgs/jury.jpeg" alt="Adobe Illustrator Icon">
+                    </div>
+                    <div class="phase-title">Adobe Illustrator</div>
+                </div>
+                <div class="phase-content">
+                    <div class="software-task">
+                        <input type="checkbox" class="task-checkbox" id="illustrator-1">
+                        <div class="task-content">
+                            <div class="task-title">Learn Basic Tools & Interface</div>
+                            <div class="task-description">Master the pen tool, shapes, layers, and workspace customization. Complete 3 beginner tutorials.</div>
+                            
+                            <div class="youtube-link">
+                                <input type="text" class="youtube-input" placeholder="Paste YouTube URL here">
+                                <button class="save-btn">Save Link</button>
+                            </div>
+                            <div class="saved-link" style="display: none;">
+                                <span>🔗</span>
+                                <a href="#" target="_blank">Saved Link</a>
+                            </div>
+                            
+                            <div class="self-test">
+                                <div class="test-title"><i class="fas fa-question-circle"></i> Self-Test</div>
+                                <div class="test-questions">
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q1-1">
+                                        <label for="q1-1">I can create custom shapes with the Pen tool</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q1-2">
+                                        <label for="q1-2">I understand how to use layers effectively</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q1-3">
+                                        <label for="q1-3">I've completed the pathfinder operations tutorial</label>
+                                    </div>
+                                </div>
+                                <button class="test-btn">Mark as Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="software-task">
+                        <input type="checkbox" class="task-checkbox" id="illustrator-2">
+                        <div class="task-content">
+                            <div class="task-title">Logo Design & Vector Art</div>
+                            <div class="task-description">Create 3 different logo concepts and one complex vector illustration.</div>
+                            
+                            <div class="youtube-link">
+                                <input type="text" class="youtube-input" placeholder="Paste YouTube URL here">
+                                <button class="save-btn">Save Link</button>
+                            </div>
+                            <div class="saved-link" style="display: none;">
+                                <span>🔗</span>
+                                <a href="#" target="_blank">Saved Link</a>
+                            </div>
+                            
+                            <div class="self-test">
+                                <div class="test-title"><i class="fas fa-question-circle"></i> Self-Test</div>
+                                <div class="test-questions">
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q2-1">
+                                        <label for="q2-1">I can create scalable vector logos</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q2-2">
+                                        <label for="q2-2">I understand how to use the curvature tool</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q2-3">
+                                        <label for="q2-3">I've created a multi-layered illustration</label>
+                                    </div>
+                                </div>
+                                <button class="test-btn">Mark as Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="software-phase">
+                <div class="phase-header">
+                    <div class="phase-icon">
+                        <img src="imgs/jury.jpeg" alt="Adobe Photoshop Icon">
+                    </div>
+                    <div class="phase-title">Adobe Photoshop</div>
+                </div>
+                <div class="phase-content">
+                    <div class="software-task">
+                        <input type="checkbox" class="task-checkbox" id="photoshop-1">
+                        <div class="task-content">
+                            <div class="task-title">Photo Editing & Retouching</div>
+                            <div class="task-description">Learn layers, masks, adjustment layers, and retouching tools. Complete 2 photo manipulation projects.</div>
+                            
+                            <div class="youtube-link">
+                                <input type="text" class="youtube-input" placeholder="Paste YouTube URL here">
+                                <button class="save-btn">Save Link</button>
+                            </div>
+                            <div class="saved-link" style="display: none;">
+                                <span>🔗</span>
+                                <a href="#" target="_blank">Saved Link</a>
+                            </div>
+                            
+                            <div class="self-test">
+                                <div class="test-title"><i class="fas fa-question-circle"></i> Self-Test</div>
+                                <div class="test-questions">
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q3-1">
+                                        <label for="q3-1">I can remove backgrounds using various methods</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q3-2">
+                                        <label for="q3-2">I understand layer masks and adjustment layers</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q3-3">
+                                        <label for="q3-3">I've completed a photo composite project</label>
+                                    </div>
+                                </div>
+                                <button class="test-btn">Mark as Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="software-task">
+                        <input type="checkbox" class="task-checkbox" id="photoshop-2">
+                        <div class="task-content">
+                            <div class="task-title">Digital Painting & Effects</div>
+                            <div class="task-description">Master brush tools, blending modes, and filters. Create 2 digital paintings or effect-based artworks.</div>
+                            
+                            <div class="youtube-link">
+                                <input type="text" class="youtube-input" placeholder="Paste YouTube URL here">
+                                <button class="save-btn">Save Link</button>
+                            </div>
+                            <div class="saved-link" style="display: none;">
+                                <span>🔗</span>
+                                <a href="#" target="_blank">Saved Link</a>
+                            </div>
+                            
+                            <div class="self-test">
+                                <div class="test-title"><i class="fas fa-question-circle"></i> Self-Test</div>
+                                <div class="test-questions">
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q4-1">
+                                        <label for="q4-1">I can create custom brushes and patterns</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q4-2">
+                                        <label for="q4-2">I understand how to use blending modes effectively</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q4-3">
+                                        <label for="q4-3">I've created artwork using filter effects</label>
+                                    </div>
+                                </div>
+                                <button class="test-btn">Mark as Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="software-phase">
+                <div class="phase-header">
+                    <div class="phase-icon">
+                        <img src="imgs/jury.jpeg" alt="Adobe InDesign Icon">
+                    </div>
+                    <div class="phase-title">Adobe InDesign</div>
+                </div>
+                <div class="phase-content">
+                    <div class="software-task">
+                        <input type="checkbox" class="task-checkbox" id="indesign-1">
+                        <div class="task-content">
+                            <div class="task-title">Layout & Typography</div>
+                            <div class="task-description">Learn page layout, master pages, and typography principles. Create a 8-page brochure.</div>
+                            
+                            <div class="youtube-link">
+                                <input type="text" class="youtube-input" placeholder="Paste YouTube URL here">
+                                <button class="save-btn">Save Link</button>
+                            </div>
+                            <div class="saved-link" style="display: none;">
+                                <span>🔗</span>
+                                <a href="#" target="_blank">Saved Link</a>
+                            </div>
+                            
+                            <div class="self-test">
+                                <div class="test-title"><i class="fas fa-question-circle"></i> Self-Test</div>
+                                <div class="test-questions">
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q5-1">
+                                        <label for="q5-1">I can create multi-page documents with master pages</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q5-2">
+                                        <label for="q5-2">I understand typography principles and paragraph styles</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q5-3">
+                                        <label for="q5-3">I've created a print-ready brochure with proper bleeds</label>
+                                    </div>
+                                </div>
+                                <button class="test-btn">Mark as Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="software-phase">
+                <div class="phase-header">
+                    <div class="phase-icon">
+                        <img src="imgs/jury.jpeg" alt="Figma Icon">
+                    </div>
+                    <div class="phase-title">Figma</div>
+                </div>
+                <div class="phase-content">
+                    <div class="software-task">
+                        <input type="checkbox" class="task-checkbox" id="figma-1">
+                        <div class="task-content">
+                            <div class="task-title">UI/UX Design & Prototyping</div>
+                            <div class="task-description">Learn component creation, auto-layout, and prototyping. Design a mobile app interface with interactive prototype.</div>
+                            
+                            <div class="youtube-link">
+                                <input type="text" class="youtube-input" placeholder="Paste YouTube URL here">
+                                <button class="save-btn">Save Link</button>
+                            </div>
+                            <div class="saved-link" style="display: none;">
+                                <span>🔗</span>
+                                <a href="#" target="_blank">Saved Link</a>
+                            </div>
+                            
+                            <div class="self-test">
+                                <div class="test-title"><i class="fas fa-question-circle"></i> Self-Test</div>
+                                <div class="test-questions">
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q6-1">
+                                        <label for="q6-1">I can create reusable components and styles</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q6-2">
+                                        <label for="q6-2">I understand auto-layout for responsive designs</label>
+                                    </div>
+                                    <div class="test-question">
+                                        <input type="checkbox" id="q6-3">
+                                        <label for="q6-3">I've created an interactive prototype with transitions</label>
+                                    </div>
+                                </div>
+                                <button class="test-btn">Mark as Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <p class="footer-quote">"Study and grow for yourself — no one can shape your future better than you can."</p>
+                <p class="footer-signature">– Layla ≽^•⩊•^≼</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="celebrate" id="celebration">
+        <div class="celebration-content">
+            <h2><i class="fas fa-trophy"></i> Congratulations! 🎉</h2>
+            <p>You've completed a software module! Keep up the great work!</p>
+            <button class="close-celebration">Continue Learning</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Phase toggle functionality
+            const phaseHeaders = document.querySelectorAll('.phase-header');
+            phaseHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const phase = header.parentElement;
+                    phase.classList.toggle('active');
+                });
+            });
+            
+            // Save YouTube links functionality
+            const saveButtons = document.querySelectorAll('.save-btn');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const input = button.previousElementSibling;
+                    const linkContainer = button.parentElement.nextElementSibling;
+                    const link = linkContainer.querySelector('a');
+                    
+                    if (input.value) {
+                        // Validate YouTube URL
+                        let youtubeUrl = input.value;
+                        if (!youtubeUrl.includes('youtube.com') && !youtubeUrl.includes('youtu.be')) {
+                            alert('Please enter a valid YouTube URL');
+                            return;
+                        }
+                        
+                        // Save to localStorage
+                        const taskId = button.closest('.software-task').querySelector('.task-checkbox').id;
+                        localStorage.setItem(`yt-${taskId}`, youtubeUrl);
+                        
+                        // Update UI
+                        link.href = youtubeUrl;
+                        link.textContent = 'YouTube Resource';
+                        linkContainer.style.display = 'flex';
+                        input.value = '';
+                    }
+                });
+            });
+            
+            // Load saved YouTube links
+            const savedLinks = document.querySelectorAll('.saved-link');
+            savedLinks.forEach(linkContainer => {
+                const taskId = linkContainer.closest('.software-task').querySelector('.task-checkbox').id;
+                const savedUrl = localStorage.getItem(`yt-${taskId}`);
+                if (savedUrl) {
+                    const link = linkContainer.querySelector('a');
+                    link.href = savedUrl;
+                    link.textContent = 'YouTube Resource';
+                    linkContainer.style.display = 'flex';
+                }
+            });
+            
+            // Progress tracking
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            const progressFill = document.getElementById('progress-fill');
+            const progressPercent = document.getElementById('progress-percent');
+            const celebration = document.getElementById('celebration');
+            
+            // Load saved state from localStorage
+            checkboxes.forEach(checkbox => {
+                const isChecked = localStorage.getItem(checkbox.id) === 'true';
+                checkbox.checked = isChecked;
+                
+                checkbox.addEventListener('change', () => {
+                    // Save state to localStorage
+                    localStorage.setItem(checkbox.id, checkbox.checked);
+                    updateProgress();
+                });
+            });
+            
+            // Test button functionality
+            const testButtons = document.querySelectorAll('.test-btn');
+            testButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const task = button.closest('.software-task');
+                    const checkbox = task.querySelector('.task-checkbox');
+                    checkbox.checked = true;
+                    localStorage.setItem(checkbox.id, 'true');
+                    
+                    // Show celebration
+                    celebration.classList.add('active');
+                    
+                    updateProgress();
+                });
+            });
+            
+            // Close celebration
+            document.querySelector('.close-celebration').addEventListener('click', () => {
+                celebration.classList.remove('active');
+            });
+            
+            function updateProgress() {
+                const total = checkboxes.length;
+                const completed = Array.from(checkboxes).filter(checkbox => checkbox.checked).length;
+                const percentage = Math.round((completed / total) * 100);
+                
+                progressFill.style.width = `${percentage}%`;
+                progressPercent.textContent = percentage;
+            }
+            
+            // Initialize progress
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
